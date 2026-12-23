@@ -186,6 +186,83 @@ Press CTRL+C in the Stratum Bridge PowerShell window.
 
 You may leave Cheetahcoin Core running.
 
+## Step 13 - Restarting the Stratum Bridge After a Computer Shutdown
+
+If your computer has been shut down, restarted, or experienced a power outage, you do not need to reinstall the Stratum Bridge or repeat the installation process.
+
+Your existing configuration settings are saved in the `pool.conf` file.
+
+### Step 1 - Start Cheetahcoin Core
+
+1. Open Cheetahcoin Core using your normal startup method.
+2. Allow the wallet to finish loading.
+3. Wait until the blockchain is fully synchronized.
+
+Cheetahcoin Core must be running and synchronized before starting the Stratum Bridge.
+
+### Step 2 - Open the Stratum Bridge Folder
+
+1. Open Windows File Explorer.
+2. Navigate to your Cheetahcoin Stratum Bridge installation folder.
+3. Verify that the folder contains `stratum_server.py` and `pool.conf`.
+4. Click inside the File Explorer address bar at the top of the window.
+5. Type:
+
+   ```
+   powershell
+   ```
+
+6. Press Enter.
+
+A PowerShell window will open directly inside your Stratum Bridge folder.
+
+### Step 3 - Start the Stratum Bridge
+
+Enter the following command in PowerShell:
+
+```powershell
+python stratum_server.py pool.conf
+```
+
+Press Enter.
+
+The Stratum Bridge should connect to Cheetahcoin Core, generate a mining job, and begin listening for incoming miner connections.
+
+### Step 4 - Verify Your Miners Are Connected
+
+Your miners should automatically reconnect if their pool settings have not changed.
+
+Watch for the following messages in the PowerShell window:
+
+- `Stratum listening`
+- `connected`
+- `New job`
+- `share ok`
+
+These messages indicate that the bridge is running and accepting mining shares.
+
+> **IMPORTANT:** Keep both the Stratum Bridge PowerShell window and Cheetahcoin Core running while mining.
+
+### Safely Shutting Down
+
+1. Click inside the Stratum Bridge PowerShell window.
+2. Press `Ctrl+C` to stop the Stratum Bridge.
+3. Close Cheetahcoin Core normally.
+4. Wait for Cheetahcoin Core to finish shutting down.
+5. Shut down your computer.
+
+### Additional Notes
+
+- You do not need to reinstall Python, Git, or the Stratum Bridge after restarting your computer.
+- You do not need to download the blockchain again.
+- Your existing configuration settings are retained.
+- If your computer's local IP address changes, update the `serverurl` setting in `pool.conf` and your miners' pool settings as necessary.
+- If you move your installation to another computer, verify your RPC configuration, local IP address, and Windows Firewall rules.
+
+---
+
+**DIY EleKtronics - Happy Mining!**
+
 ## Need Help?
 
 Visit ChatGPT:
